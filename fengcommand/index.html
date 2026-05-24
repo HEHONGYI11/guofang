@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锋芒 - 军事指挥控制系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>锋芒军事指挥控制系统</h1>
+            <p class="subtitle">FengCommand Military C2 System</p>
+            <div class="status-bar">
+                <span class="status-item">
+                    <span class="status-dot online"></span>
+                    系统在线
+                </span>
+                <span class="status-item">
+                    <span class="status-dot warning"></span>
+                    威胁等级: <span id="threatLevel">低</span>
+                </span>
+                <span class="status-item">
+                    <span id="currentTime">--:--:--</span>
+                </span>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="radar">📡 雷达监控</button>
+            <button class="tab-btn" data-tab="communication">📡 通信指挥</button>
+            <button class="tab-btn" data-tab="warning">⚠️ 预警响应</button>
+        </nav>
+
+        <main class="main-content">
+            <div id="radar" class="tab-content active">
+                <div class="module-container">
+                    <div class="radar-display">
+                        <div class="radar-screen">
+                            <canvas id="radarCanvas" width="500" height="500"></canvas>
+                            <div class="radar-overlay">
+                                <div class="range-ring"></div>
+                                <div class="crosshair"></div>
+                            </div>
+                        </div>
+                        <div class="radar-info">
+                            <h3>雷达系统参数</h3>
+                            <div class="param-list">
+                                <div class="param-item">
+                                    <span class="param-label">扫描模式:</span>
+                                    <span class="param-value" id="scanMode">P-脉冲</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">探测距离:</span>
+                                    <span class="param-value" id="detectRange">250 km</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">工作频率:</span>
+                                    <span class="param-value" id="workFreq">3 GHz</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">目标数量:</span>
+                                    <span class="param-value" id="targetCount">0</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">刷新率:</span>
+                                    <span class="param-value">60 Hz</span>
+                                </div>
+                            </div>
+                            <div class="control-buttons">
+                                <button id="radarToggle" class="btn btn-primary">启动雷达</button>
+                                <button id="radarReset" class="btn btn-secondary">重置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="target-list">
+                        <h3>目标信息</h3>
+                        <table id="targetTable">
+                            <thead>
+                                <tr>
+                                    <th>编号</th>
+                                    <th>距离(km)</th>
+                                    <th>方位角(°)</th>
+                                    <th>速度(km/h)</th>
+                                    <th>威胁等级</th>
+                                    <th>类型</th>
+                                </tr>
+                            </thead>
+                            <tbody id="targetTableBody">
+                                <tr class="empty-row">
+                                    <td colspan="6">暂无目标</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="tech-principle">
+                        <h3>📚 技术原理</h3>
+                        <div class="principle-content">
+                            <p><strong>雷达工作原理：</strong></p>
+                            <ul>
+                                <li><strong>电磁波发射：</strong>雷达天线向空间发射高频电磁波（微波段）</li>
+                                <li><strong>目标探测：</strong>电磁波遇到目标后产生反射（回波）</li>
+                                <li><strong>距离测量：</strong>利用光速恒定原理，通过发射与接收时间差计算距离</li>
+                                <li><strong>多普勒效应：</strong>通过回波频率变化判断目标移动速度和方向</li>
+                                <li><strong>方位角测量：</strong>通过天线指向角度确定目标空间位置</li>
+                            </ul>
+                            <p><strong>本系统模拟功能：</strong></p>
+                            <ul>
+                                <li>实时雷达扫描动画</li>
+                                <li>多目标同时跟踪</li>
+                                <li>威胁等级自动评估</li>
+                                <li>目标轨迹预测</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="communication" class="tab-content">
+                <div class="module-container">
+                    <div class="comm-display">
+                        <div class="comm-panel">
+                            <h3>部队状态监控</h3>
+                            <div class="troops-grid" id="troopsGrid">
+                                <div class="troop-unit" data-id="A01">
+                                    <div class="unit-icon">🚁</div>
+                                    <div class="unit-name">空中支援A01</div>
+                                    <div class="unit-status online">在线</div>
+                                    <div class="unit-progress">
+                                        <div class="progress-bar" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="troop-unit" data-id="G01">
+                                    <div class="unit-icon">🏍️</div>
+                                    <div class="unit-name">地面部队G01</div>
+                                    <div class="unit-status online">在线</div>
+                                    <div class="unit-progress">
+                                        <div class="progress-bar" style="width: 72%"></div>
+                                    </div>
+                                </div>
+                                <div class="troop-unit" data-id="N01">
+                                    <div class="unit-icon">⚓</div>
+                                    <div class="unit-name">海上编队N01</div>
+                                    <div class="unit-status online">在线</div>
+                                    <div class="unit-progress">
+                                        <div class="progress-bar" style="width: 93%"></div>
+                                    </div>
+                                </div>
+                                <div class="troop-unit" data-id="S01">
+                                    <div class="unit-icon">🎖️</div>
+                                    <div class="unit-name">特种部队S01</div>
+                                    <div class="unit-status offline">离线</div>
+                                    <div class="unit-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comm-panel">
+                            <h3>指令控制台</h3>
+                            <div class="command-console">
+                                <div class="command-form">
+                                    <select id="targetUnit">
+                                        <option value="">选择目标单位</option>
+                                        <option value="A01">空中支援A01</option>
+                                        <option value="G01">地面部队G01</option>
+                                        <option value="N01">海上编队N01</option>
+                                    </select>
+                                    <select id="commandType">
+                                        <option value="">选择指令类型</option>
+                                        <option value="MOVE">移动部署</option>
+                                        <option value="ATTACK">攻击任务</option>
+                                        <option value="DEFEND">防御阵型</option>
+                                        <option value="RETREAT">战术撤退</option>
+                                        <option value="RECON">侦察任务</option>
+                                    </select>
+                                    <input type="text" id="commandParam" placeholder="指令参数（坐标等）">
+                                    <button id="sendCommand" class="btn btn-primary">发送指令</button>
+                                </div>
+
+                                <div class="command-log">
+                                    <h4>指令记录</h4>
+                                    <div id="commandLogList">
+                                        <div class="log-entry system">
+                                            <span class="log-time">--:--:--</span>
+                                            <span class="log-content">系统初始化完成，等待指令...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comm-status">
+                        <h3>通信状态</h3>
+                        <div class="status-grid">
+                            <div class="status-card">
+                                <div class="status-icon">📶</div>
+                                <div class="status-label">信号强度</div>
+                                <div class="status-value good">优秀</div>
+                            </div>
+                            <div class="status-card">
+                                <div class="status-icon">🔒</div>
+                                <div class="status-label">加密状态</div>
+                                <div class="status-value good">AES-256</div>
+                            </div>
+                            <div class="status-card">
+                                <div class="status-icon">📊</div>
+                                <div class="status-label">传输速率</div>
+                                <div class="status-value" id="transmissionRate">2.4 Mbps</div>
+                            </div>
+                            <div class="status-card">
+                                <div class="status-icon">⏱️</div>
+                                <div class="status-label">响应延迟</div>
+                                <div class="status-value" id="responseDelay">45 ms</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-principle">
+                        <h3>📚 技术原理</h3>
+                        <div class="principle-content">
+                            <p><strong>军事通信技术原理：</strong></p>
+                            <ul>
+                                <li><strong>信号调制：</strong>将信息转换为电磁波进行传输，常用调频(FM)、调相(PM)</li>
+                                <li><strong>数据链路协议：</strong>采用时分多址(TDMA)技术实现多用户同时通信</li>
+                                <li><strong>加密技术：</strong>使用AES-256等军用级加密算法保护信息安全</li>
+                                <li><strong>纠错编码：</strong>通过前向纠错(FEC)技术保证数据在噪声环境下的可靠性</li>
+                                <li><strong>跳频扩频：</strong>军事通信常用跳频技术提高抗干扰能力</li>
+                            </ul>
+                            <p><strong>本系统模拟功能：</strong></p>
+                            <ul>
+                                <li>多单位实时状态监控</li>
+                                <li>指令下发与确认机制</li>
+                                <li>通信质量实时检测</li>
+                                <li>加密通信演示</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="warning" class="tab-content">
+                <div class="module-container">
+                    <div class="warning-display">
+                        <div class="alert-center">
+                            <div class="alert-display" id="alertDisplay">
+                                <div class="alert-icon">🛡️</div>
+                                <div class="alert-title">系统安全</div>
+                                <div class="alert-description">当前无威胁</div>
+                                <div class="alert-indicator safe"></div>
+                            </div>
+                            <div class="alert-level">
+                                <div class="level-item active" data-level="safe">
+                                    <div class="level-indicator"></div>
+                                    <div class="level-label">安全</div>
+                                </div>
+                                <div class="level-item" data-level="low">
+                                    <div class="level-indicator"></div>
+                                    <div class="level-label">低威胁</div>
+                                </div>
+                                <div class="level-item" data-level="medium">
+                                    <div class="level-indicator"></div>
+                                    <div class="level-label">中威胁</div>
+                                </div>
+                                <div class="level-item" data-level="high">
+                                    <div class="level-indicator"></div>
+                                    <div class="level-label">高威胁</div>
+                                </div>
+                                <div class="level-item" data-level="critical">
+                                    <div class="level-indicator"></div>
+                                    <div class="level-label">危急</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="warning-actions">
+                            <h3>应急预案</h3>
+                            <div class="action-buttons">
+                                <button class="action-btn" data-action="defense">
+                                    <div class="action-icon">🛡️</div>
+                                    <div class="action-name">启动防御</div>
+                                </button>
+                                <button class="action-btn" data-action="evacuate">
+                                    <div class="action-icon">🏃</div>
+                                    <div class="action-name">疏散撤离</div>
+                                </button>
+                                <button class="action-btn" data-action="intercept">
+                                    <div class="action-icon">🎯</div>
+                                    <div class="action-name">拦截作战</div>
+                                </button>
+                                <button class="action-btn" data-action="comm">
+                                    <div class="action-icon">📡</div>
+                                    <div class="action-name">通信协调</div>
+                                </button>
+                            </div>
+                            <div class="response-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="responseTime">0.0s</div>
+                                    <div class="stat-label">平均响应时间</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="successRate">100%</div>
+                                    <div class="stat-label">任务成功率</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalAlerts">0</div>
+                                    <div class="stat-label">累计预警</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-log">
+                        <h3>预警日志</h3>
+                        <div class="log-container" id="warningLog">
+                            <div class="log-entry info">
+                                <span class="log-time">--:--:--</span>
+                                <span class="log-type">[系统]</span>
+                                <span class="log-content">预警系统已启动</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-principle">
+                        <h3>📚 技术原理</h3>
+                        <div class="principle-content">
+                            <p><strong>预警响应系统原理：</strong></p>
+                            <ul>
+                                <li><strong>威胁检测：</strong>通过多源信息融合，综合分析雷达、通信、情报数据</li>
+                                <li><strong>风险评估：</strong>基于贝叶斯推理和专家系统进行威胁等级判定</li>
+                                <li><strong>决策优化：</strong>采用动态规划算法选择最优响应策略</li>
+                                <li><strong>快速响应：</strong>并行处理机制确保多部门同时响应</li>
+                                <li><strong>闭环反馈：</strong>实时评估响应效果，动态调整策略</li>
+                            </ul>
+                            <p><strong>本系统模拟功能：</strong></p>
+                            <ul>
+                                <li>多级威胁警报展示</li>
+                                <li>应急预案一键启动</li>
+                                <li>响应时间统计</li>
+                                <li>预警日志记录</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>锋芒军事指挥控制系统 v1.0 | 科技守卫家园</p>
+        </footer>
+    </div>
+
+    <script src="js/radar.js"></script>
+    <script src="js/communication.js"></script>
+    <script src="js/warning.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
