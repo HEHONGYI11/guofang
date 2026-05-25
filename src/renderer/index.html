@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>科技守卫家园 - 055型南昌舰指挥模拟器</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="root">
+      <canvas id="game" width="1024" height="768"></canvas>
+      <div id="hud" aria-hidden="true">
+        <div id="topBar"></div>
+        <div id="rightPanel">
+          <div class="panelTitle">任务简报</div>
+          <div id="missionBrief"></div>
+          <div class="panelTitle">南昌舰参数（真实）</div>
+          <div id="shipFacts"></div>
+        </div>
+        <div id="bottomButtons">
+          <button id="btnAir" type="button">发射防空导弹(HHQ-9B) [1]</button>
+          <button id="btnShip" type="button">发射反舰导弹(YJ-18) [2]</button>
+          <button id="btnSearch" type="button">搜索新目标</button>
+          <button id="btnFleet" type="button">编队命令</button>
+        </div>
+        <div id="tooltip" role="tooltip"></div>
+      </div>
+    </div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
+

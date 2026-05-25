@@ -1,0 +1,49 @@
+{
+  "name": "nanchang-055-command-sim",
+  "version": "1.0.0",
+  "description": "科技守卫家园 - 055型南昌舰防空反导指挥模拟器（Electron）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HEHONGYI11/guofang.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HEHONGYI11/guofang/issues"
+  },
+  "homepage": "https://github.com/HEHONGYI11/guofang#readme",
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "cn.guofang.nanchang055sim",
+    "productName": "055南昌舰指挥模拟器",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
