@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国防数据分析平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛡️ 国防数据分析平台</h1>
+            <p class="subtitle">National Defense Data Analytics Platform</p>
+            <div class="header-info">
+                <span>数据记录: <span id="recordCount">0</span></span>
+                <span>分析结果: <span id="analysisStatus">就绪</span></span>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="dashboard">📊 数据概览</button>
+            <button class="tab-btn" data-tab="data">📁 数据管理</button>
+            <button class="tab-btn" data-tab="visualize">📈 可视化</button>
+            <button class="tab-btn" data-tab="analyze">🔍 分析报告</button>
+        </nav>
+
+        <main class="main-content">
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📡</div>
+                        <div class="stat-value" id="statRadar">0</div>
+                        <div class="stat-label">雷达探测记录</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-value" id="statMissile">0</div>
+                        <div class="stat-label">导弹测试数据</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-value" id="statDefense">0</div>
+                        <div class="stat-label">防御系统状态</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-value" id="statAlert">0</div>
+                        <div class="stat-label">预警事件</div>
+                    </div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-container">
+                        <h3>探测目标数量趋势</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>目标类型分布</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="alert-panel">
+                    <h3>最新预警事件</h3>
+                    <div class="alert-list" id="alertList">
+                        <div class="alert-item info">
+                            <span class="alert-icon">📢</span>
+                            <span class="alert-content">系统就绪，等待数据导入...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="data" class="tab-content">
+                <div class="data-controls">
+                    <button id="importBtn" class="btn btn-primary">📥 导入数据</button>
+                    <button id="exportBtn" class="btn btn-secondary">📤 导出数据</button>
+                    <button id="clearBtn" class="btn btn-danger">🗑️ 清空数据</button>
+                    <input type="file" id="fileInput" accept=".csv,.json" style="display: none;">
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="搜索数据...">
+                    <select id="filterSelect">
+                        <option value="">全部类型</option>
+                        <option value="radar">雷达数据</option>
+                        <option value="missile">导弹数据</option>
+                        <option value="defense">防御数据</option>
+                        <option value="alert">预警数据</option>
+                    </select>
+                </div>
+
+                <div class="data-table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>类型</th>
+                                <th>时间</th>
+                                <th>参数1</th>
+                                <th>参数2</th>
+                                <th>参数3</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            <tr class="empty-row">
+                                <td colspan="7">暂无数据，请导入数据文件</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button id="prevPage" class="btn btn-secondary" disabled>上一页</button>
+                    <span id="pageInfo">第 1 / 1 页</span>
+                    <button id="nextPage" class="btn btn-secondary" disabled>下一页</button>
+                </div>
+            </div>
+
+            <div id="visualize" class="tab-content">
+                <div class="visualize-controls">
+                    <select id="chartType">
+                        <option value="line">折线图</option>
+                        <option value="bar">柱状图</option>
+                        <option value="pie">饼图</option>
+                        <option value="scatter">散点图</option>
+                    </select>
+                    <select id="dataSource">
+                        <option value="radar">雷达数据</option>
+                        <option value="missile">导弹数据</option>
+                        <option value="defense">防御数据</option>
+                    </select>
+                    <button id="refreshChart" class="btn btn-primary">🔄 刷新图表</button>
+                </div>
+
+                <div class="chart-preview">
+                    <canvas id="mainChart"></canvas>
+                </div>
+
+                <div class="chart-options">
+                    <label>
+                        <input type="checkbox" id="showGrid"> 显示网格
+                    </label>
+                    <label>
+                        <input type="checkbox" id="showLegend" checked> 显示图例
+                    </label>
+                    <label>
+                        <input type="checkbox" id="animate"> 启用动画
+                    </label>
+                </div>
+            </div>
+
+            <div id="analyze" class="tab-content">
+                <div class="analysis-section">
+                    <h3>📊 统计分析</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h4>数据概览</h4>
+                            <div id="summaryStats"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>雷达数据统计</h4>
+                            <div id="radarStats"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>导弹数据统计</h4>
+                            <div id="missileStats"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h4>异常检测</h4>
+                            <div id="anomalyResults"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>📈 趋势预测</h3>
+                    <div class="prediction-container">
+                        <canvas id="predictionChart"></canvas>
+                        <div class="prediction-info">
+                            <h4>预测结果</h4>
+                            <div id="predictionData"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>📝 分析报告</h3>
+                    <div class="report-container">
+                        <textarea id="analysisReport" readonly></textarea>
+                        <button id="generateReport" class="btn btn-primary">生成报告</button>
+                        <button id="downloadReport" class="btn btn-secondary">下载报告</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>国防数据分析平台 v1.0 | 科技守卫家园</p>
+        </footer>
+    </div>
+
+    <script src="js/chart.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
